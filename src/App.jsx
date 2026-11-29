@@ -58,9 +58,10 @@ const App = () => {
 
        setMovieList(data.results || []);
 
-       if(query && data.results.length > 0) {
-         await updateSearchCount(query, data.results[0]);
-       }
+      if (query && data.results?.length > 0) {
+        await updateSearchCount(query, data.results[0]);
+      }
+
     } catch (error) {
       console.error(`Error fetching movies: ${error}`);
       setErrorMessage('Error fetching movies. please try again later.');
@@ -106,10 +107,6 @@ const App = () => {
           </h1>
           <Search searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
         </header>
-
-        {isTrendingLoading && <p>Loading trending movies...</p>}
-
-        {trendingError && <p>{trendingError}</p>}
 
         {isTrendingLoading && <p>Loading trending movies...</p>}
 
